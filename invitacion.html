@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Invitación a mi Cumpleaños!</title>
+    <style>
+        :root {
+            --accent: #38bdf8;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid #334155;
+        }
+        h1 { color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; }
+        .subtitle { color: #94a3b8; margin-bottom: 2rem; }
+        
+        .info-box {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px dashed #38bdf8;
+            line-height: 1.8;
+        }
+
+        /* Estilos de la Cuenta Regresiva */
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .time-unit {
+            background: #334155;
+            padding: 10px 5px;
+            border-radius: 10px;
+        }
+        .time-unit span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .time-unit label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .btn {
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-confirm {
+            background: #25d366;
+            color: white;
+        }
+        .btn-map {
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .btn:hover { transform: translateY(-3px); opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎂 ¡Mi Cumpleaños!</h1>
+    <p class="subtitle">¡Celebremos juntos un año más!</p>
+
+    <div id="countdown">
+        <div class="time-unit"><span id="days">00</span><label>Días</label></div>
+        <div class="time-unit"><span id="hours">00</span><label>Horas</label></div>
+        <div class="time-unit"><span id="minutes">00</span><label>Min</label></div>
+        <div class="time-unit"><span id="seconds">00</span><label>Seg</label></div>
+    </div>
+    
+    <div class="info-box">
+        📅 <strong>Fecha:</strong> Sábado 25 de Abril<br>
+        ⏰ <strong>Hora:</strong> 08:00 PM (Perú)<br>
+        📍 <strong>Lugar:</strong> ¡Te espero en casa!
+    </div>
+
+    <div class="buttons">
+        <a href="https://maps.app.goo.gl/n2817QbFeYaHGE1WA" target="_blank" class="btn btn-map">
+            📍 Ver Ubicación en Google Maps
+        </a>
+        <a href="https://wa.me/51958476040?text=Hola!%20Confirmo%20mi%20asistencia%20a%20tu%20cumple" target="_blank" class="btn btn-confirm">
+            ✅ Confirmar por WhatsApp
+        </a>
+    </div>
+</div>
+
+<script>
+    // Fecha del evento: 25 de Abril de 2026 a las 20:00 (Hora Perú)
+    const eventDate = new Date('April 25, 2026 20:00:00').getTime();
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = d.toString().padStart(2, '0');
+        document.getElementById("hours").innerHTML = h.toString().padStart(2, '0');
+        document.getElementById("minutes").innerHTML = m.toString().padStart(2, '0');
+        document.getElementById("seconds").innerHTML = s.toString().padStart(2, '0');
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("countdown").innerHTML = "<h3>¡Es hoy! 🥳</h3>";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
